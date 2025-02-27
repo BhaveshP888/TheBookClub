@@ -9,29 +9,22 @@ const HeroSection = () => {
   return (
     <>
       <section className="relative bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white py-20 h-screen ">
-        <div className="container max-w-5xl mx-auto px-6 flex flex-col-reverse lg:flex-row items-center">
+        <div className="container max-w-5xl mx-auto px-6 flex flex-col-reverse lg:flex-row items-center ">
           {/* Left Content */}
           <motion.div
-            className="lg:w-1/2 text-center lg:text-left"
+            className="lg:w-1/2 text-center lg:text-left "
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-4xl lg:text-6xl font-bold leading-tight mt-4">
-              Welcome to <span className="text-blue-500 ">The Book Club</span>
+            <h1 className="text-4xl lg:text-6xl font-bold leading-tight mt-4 ">
+              Welcome to <span className="text-blue-500">The Book Club</span>
             </h1>
-            <p className="mt-4 text-lg lg:text-xl text-gray-300">
+            <p className="mt-4 text-lg lg:text-xl text-gray-300 mt-10">
               Discover, share, and collaborate with fellow book lovers in our
               vibrant online book club.
             </p>
-            <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button className="px-6 py-3 text-lg bg-blue-500 hover:bg-blue-600">
-                Join the Club
-              </Button>
-              <Button className="px-6 py-3 text-lg bg-gray-700 hover:bg-gray-600">
-                Explore Books
-              </Button>
-            </div>
+          
           </motion.div>
 
           {/* Right Content */}

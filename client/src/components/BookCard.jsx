@@ -32,7 +32,7 @@ export default function BookCard({ book }) {
           }}
         />
       </div>
-      <div className="p-4">
+      <div className="p-4  ">
         <h3 className="font-semibold line-clamp-2 mb-2">{volumeInfo.title}</h3>
         <p className="text-sm text-muted-foreground line-clamp-1 mb-4">
           {volumeInfo.authors?.join(", ") || "Unknown Author"}
