@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 import { UserButton } from "@clerk/nextjs";
-import { formatDistanceToNow } from 'date-fns';
-import { MessageCircle } from 'lucide-react';
+import { formatDistanceToNow } from "date-fns";
+import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import ReplyForm from './ReplyForm';
+import ReplyForm from "./ReplyForm";
 
 export default function DiscussionItem({ discussion }) {
   const [isReplying, setIsReplying] = useState(false);
@@ -25,7 +25,7 @@ export default function DiscussionItem({ discussion }) {
   }, [discussion.userId]);
 
   const handleReplyAdded = (newReply) => {
-    setReplies([...replies, newReply]);
+    setReplies((prev) => [...prev, newReply]);
     setIsReplying(false);
   };
 
@@ -36,13 +36,15 @@ export default function DiscussionItem({ discussion }) {
         <div className="flex-1">
           <div className="flex items-center gap-2">
             <span className="text-sm text-muted-foreground">
-              {formatDistanceToNow(new Date(discussion.createdAt), { addSuffix: true })}
+              {formatDistanceToNow(new Date(discussion.createdAt), {
+                addSuffix: true,
+              })}
             </span>
           </div>
           <p className="mt-2">{discussion.content}</p>
           <div className="mt-4 flex items-center gap-4">
-            <Button 
-              variant="ghost" 
+            <Button
+              variant="ghost"
               size="sm"
               onClick={() => setIsReplying(!isReplying)}
             >
@@ -52,8 +54,8 @@ export default function DiscussionItem({ discussion }) {
           </div>
           {isReplying && (
             <div className="mt-4">
-              <ReplyForm 
-                discussionId={discussion._id} 
+              <ReplyForm
+                discussionId={discussion._id}
                 onReplyAdded={handleReplyAdded}
               />
             </div>

@@ -1,12 +1,14 @@
-import { NextResponse } from 'next/server';
-import { auth } from "@clerk/nextjs";
-import Discussion from '@/models/Discussion.model';
-import connectDB from '@/lib/db';
+import { NextResponse } from "next/server";
+import { getAuth, clerkClient } from "@clerk/nextjs/server";
+import Discussion from "@/models/Discussion.model";
+import connectDB from "@/lib/db";
 
 export async function GET(request, { params }) {
   try {
     await connectDB();
-    const discussions = await Discussion.find({ bookId: params.id });
+    const discussions = await Discussion.find({ bookId: params.id }).sort({
+      createdAt: -1,
+    });
     return NextResponse.json(discussions);
   } catch (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
@@ -14,19 +16,22 @@ export async function GET(request, { params }) {
 }
 
 export async function POST(request, { params }) {
-  const { userId } = auth();
+  const { userId } = getAuth(request);
   if (!userId) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-
   try {
     const { content } = await request.json();
     await connectDB();
-    
+
+    // Get full user details if needed:
+    const user = await clerkClient.users.getUser(userId);
+
     const discussion = await Discussion.create({
       bookId: params.id,
       userId,
-      content
+      content,
+      replies: [],
     });
 
     return NextResponse.json(discussion);

@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import DiscussionList from "@/components/Discussion/DiscussionList";
+import Loading from "./Loading"
 
 export default function BookDetails({ book }) {
   const [isFavorited, setIsFavorited] = useState(false);
@@ -96,7 +97,7 @@ export default function BookDetails({ book }) {
             </TabsContent>
 
             <TabsContent value="discussions">
-              <DiscussionList bookId={book.id} />
+                <DiscussionList bookId={book.id} />
             </TabsContent>
 
             <TabsContent value="groups">

@@ -12,22 +12,20 @@ export default function ReplyForm({ discussionId, onReplyAdded }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-
     try {
       const res = await fetch(`/api/discussions/${discussionId}/replies`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content })
       });
-
       if (!res.ok) throw new Error('Failed to post reply');
-
       const newReply = await res.json();
       onReplyAdded(newReply);
       setContent('');
       toast.success('Reply posted successfully');
     } catch (error) {
       toast.error('Failed to post reply');
+      console.error(error);
     } finally {
       setIsSubmitting(false);
     }

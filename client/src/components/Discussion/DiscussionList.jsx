@@ -1,33 +1,32 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
-import DiscussionForm from './DiscussionForm';
-import DiscussionItem from './DiscussionItem';
+import DiscussionForm from "./DiscussionForm";
+import DiscussionItem from "./DiscussionItem";
 
 export default function DiscussionList({ bookId }) {
   const [discussions, setDiscussions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    async function fetchDiscussions() {
+      try {
+        const res = await fetch(`/api/books/${bookId}/discussions`);
+        if (!res.ok) throw new Error("Failed to fetch discussions");
+        const data = await res.json();
+        setDiscussions(data);
+      } catch (error) {
+        toast.error("Failed to load discussions");
+      } finally {
+        setIsLoading(false);
+      }
+    }
     fetchDiscussions();
   }, [bookId]);
 
-  const fetchDiscussions = async () => {
-    try {
-      const res = await fetch(`/api/books/${bookId}/discussions`);
-      if (!res.ok) throw new Error('Failed to fetch discussions');
-      const data = await res.json();
-      setDiscussions(data);
-    } catch (error) {
-      toast.error('Failed to load discussions');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   const handleDiscussionAdded = (newDiscussion) => {
-    setDiscussions(prev => [newDiscussion, ...prev]);
+    setDiscussions((prev) => [newDiscussion, ...prev]);
   };
 
   if (isLoading) {
@@ -40,16 +39,19 @@ export default function DiscussionList({ bookId }) {
 
   return (
     <div className="space-y-6">
-      <DiscussionForm bookId={bookId} onDiscussionAdded={handleDiscussionAdded} />
-      <div className="space-y-4">
-        {discussions.length === 0 ? (
-          <p className="text-center text-muted-foreground">No discussions yet. Start one!</p>
-        ) : (
-          discussions.map((discussion) => (
-            <DiscussionItem key={discussion._id} discussion={discussion} />
-          ))
-        )}
-      </div>
+      <DiscussionForm
+        bookId={bookId}
+        onDiscussionAdded={handleDiscussionAdded}
+      />
+      {discussions.length === 0 ? (
+        <p className="text-center text-muted-foreground">
+          No discussions yet. Start one!
+        </p>
+      ) : (
+        discussions.map((discussion) => (
+          <DiscussionItem key={discussion._id} discussion={discussion} />
+        ))
+      )}
     </div>
   );
 }
