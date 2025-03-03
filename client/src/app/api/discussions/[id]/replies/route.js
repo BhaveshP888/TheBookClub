@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { currentUser } from '@clerk/nextjs/dist/types/server';
+import { currentUser } from "@clerk/nextjs";
 import Discussion from '@/models/Discussion.model';
 import connectDB from '@/lib/db';
 

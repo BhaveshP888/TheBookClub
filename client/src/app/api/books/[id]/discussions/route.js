@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAuth, clerkClient } from "@clerk/nextjs/server";
+import { currentUser } from "@clerk/nextjs";
 import Discussion from "@/models/Discussion.model";
 import connectDB from "@/lib/db";
 
@@ -16,20 +16,17 @@ export async function GET(request, { params }) {
 }
 
 export async function POST(request, { params }) {
-  const { userId } = getAuth(request);
-  if (!userId) {
+  const user = await currentUser();
+  if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
     const { content } = await request.json();
     await connectDB();
 
-    // Get full user details if needed:
-    const user = await clerkClient.users.getUser(userId);
-
     const discussion = await Discussion.create({
       bookId: params.id,
-      userId,
+      userId: user.id,
       content,
       replies: [],
     });
