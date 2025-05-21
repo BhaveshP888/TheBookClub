@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
-import { currentUser } from "@clerk/nextjs";
+import { getAuth, clerkClient } from "@clerk/nextjs/server";
 import Discussion from "@/models/Discussion.model";
 import connectDB from "@/lib/db";
 
-export async function GET(request, { params }) {
+export async function GET(request, context) {
+  const { params } = await context;
   try {
     await connectDB();
     const discussions = await Discussion.find({ bookId: params.id }).sort({
@@ -16,17 +17,21 @@ export async function GET(request, { params }) {
 }
 
 export async function POST(request, { params }) {
-  const user = await currentUser();
-  if (!user) {
+  // Use getAuth(request) to obtain the authenticated user id.
+  const { userId } = getAuth(request);
+  if (!userId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
     const { content } = await request.json();
     await connectDB();
 
+    // Optionally retrieve full user info if needed
+    const user = await clerkClient.users.getUser(userId);
+
     const discussion = await Discussion.create({
       bookId: params.id,
-      userId: user.id,
+      userId,
       content,
       replies: [],
     });

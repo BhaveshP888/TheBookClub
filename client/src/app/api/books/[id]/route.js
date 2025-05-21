@@ -3,7 +3,8 @@ import { auth } from "@clerk/nextjs";
 import User from "@/models/User.model";
 import connectDB from "@/lib/db";
 
-export async function GET(request, { params }) {
+export async function GET(request, context) {
+  const { params } = await context;
   const { userId } = auth();
   const API_KEY = process.env.GOOGLE_BOOKS_API_KEY;
   
@@ -37,7 +38,8 @@ export async function GET(request, { params }) {
   }
 }
 
-export async function POST(request, { params }) {
+export async function POST(request, context) {
+  const { params } = await context;
   const { userId } = auth();
   if (!userId) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });

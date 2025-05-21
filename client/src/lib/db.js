@@ -14,13 +14,23 @@ if (!cached) {
 
 async function connectDB() {
   if (cached.conn) {
+    console.log("✅ Already connected to MongoDB");
     return cached.conn;
   }
 
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI);
+    cached.promise = mongoose.connect(MONGODB_URI,{bufferCommands: false}).then((mongoose)=>{
+      console.log("✅ New connection to MongoDB");
+      return mongoose;
+    })
   }
-  cached.conn = await cached.promise;
+   try {
+     cached.conn = await cached.promise;
+     console.log("✅ Successfully established connection to MongoDB");
+   } catch (error) {
+     console.error("❌ MongoDB connection error:", error);
+     throw error;
+   }
   return cached.conn;
 }
 

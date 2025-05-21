@@ -76,19 +76,19 @@ export default function BookDetails({ book }) {
                   <h3 className="text-lg font-semibold">Information</h3>
                   <ul className="mt-2 space-y-2">
                     <li>
-                      <span className="font-medium">Published:</span>{" "}
+                      <span className="font-bold">Published:</span>{" "}
                       {volumeInfo?.publishedDate}
                     </li>
                     <li>
-                      <span className="font-medium">Pages:</span>{" "}
+                      <span className="font-bold">Pages:</span>{" "}
                       {volumeInfo?.pageCount}
                     </li>
                     <li>
-                      <span className="font-medium">Categories:</span>{" "}
+                      <span className="font-bold">Categories:</span>{" "}
                       {volumeInfo?.categories?.join(", ")}
                     </li>
                     <li>
-                      <span className="font-medium">Publisher:</span>{" "}
+                      <span className="font-bold">Publisher:</span>{" "}
                       {volumeInfo?.publisher}
                     </li>
                   </ul>
@@ -97,7 +97,7 @@ export default function BookDetails({ book }) {
             </TabsContent>
 
             <TabsContent value="discussions">
-                <DiscussionList bookId={book.id} />
+              <DiscussionList bookId={book.id} />
             </TabsContent>
 
             <TabsContent value="groups">
